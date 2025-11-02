@@ -1,0 +1,8 @@
+services:
+  - type: web
+    name: gold-price-api
+    env: python
+    region: oregon # or 'oregon' / 'frankfurt' etc.
+    plan: free
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "gunicorn app:app --bind 0.0.0.0:$PORT"
