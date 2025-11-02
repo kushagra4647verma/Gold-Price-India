@@ -167,6 +167,13 @@ def get_24k_only():
         'unit': 'INR per gram',
         'date': price_cache.last_fetch_date.isoformat()
     })
+@app.route('/')
+def home():
+    return jsonify({
+        'message': '🏙️ Gold Price API - Surat 🇮🇳',
+        'endpoints': ['/api/gold/24k'],
+        'note': 'Use /api/gold/24k to get the latest 24K gold rate for Surat'
+    })
 
 def start_background_tasks():
     print("\n🔄 Fetching initial price...")
